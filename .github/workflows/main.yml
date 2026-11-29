@@ -1,0 +1,25 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - name: Build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          file=$(find . -name build.gradle | head -n 1)
+          if [ -z "$file" ]; then echo "build.gradle is missing - upload the mod files"; exit 1; fi
+          cd "$(dirname "$file")"
+          gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: custompaintings-jar
+          path: "**/build/libs/*.jar"
