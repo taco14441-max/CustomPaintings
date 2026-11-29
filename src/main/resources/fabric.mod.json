@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "custompaintings",
+  "version": "${version}",
+  "name": "Custom Paintings",
+  "description": "Replace any painting with your own JPG or PNG (client-side). Press End for the menu.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.custompaintings.CustomPaintings"] },
+  "mixins": ["custompaintings.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
